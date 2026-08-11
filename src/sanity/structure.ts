@@ -7,9 +7,9 @@ export const structure: StructureResolver = (S) =>
     .items([
       S.listItem()
         .title("Sidinställningar")
-        .id("siteSettings")
+        .id("artSettings")
         .child(
-          S.document().schemaType("siteSettings").documentId("siteSettings"),
+          S.document().schemaType("artSettings").documentId("artSettings"),
         ),
       S.divider(),
       S.documentTypeListItem("artwork").title("Konstverk"),

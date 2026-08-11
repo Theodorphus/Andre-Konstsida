@@ -1,10 +1,13 @@
 import { defineField, defineType } from "sanity";
 
-export const siteSettings = defineType({
-  name: "siteSettings",
+export const artSettings = defineType({
+  name: "artSettings",
   title: "Sidinställningar",
   type: "document",
-  // Singleton – endast ett dokument av denna typ
+  // Singleton – endast ett dokument av denna typ.
+  // OBS: typen heter artSettings (inte siteSettings) eftersom författarsajten
+  // andre-roslund.se delar samma Sanity-projekt och äger "siteSettings".
+  // Sajterna skulle annars skriva över varandras inställningar.
   fields: [
     defineField({
       name: "name",

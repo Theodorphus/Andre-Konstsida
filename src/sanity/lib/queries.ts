@@ -51,7 +51,9 @@ export interface PortableTextBlock {
   [key: string]: unknown;
 }
 
-const settingsQuery = groq`*[_type == "siteSettings"][0]`;
+// artSettings, inte siteSettings: författarsajten delar Sanity-projekt och
+// äger typen siteSettings. Se kommentaren i schemaTypes/artSettings.ts.
+const settingsQuery = groq`*[_type == "artSettings"][0]`;
 const artworksQuery = groq`*[_type == "artwork"] | order(order asc, _createdAt desc)`;
 const artworkBySlugQuery = groq`*[_type == "artwork" && slug.current == $slug][0]`;
 

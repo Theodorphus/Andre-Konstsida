@@ -57,7 +57,8 @@ async function uploadImage(filename) {
     return undefined;
   }
   const asset = await client.assets.upload("image", readFileSync(path), {
-    filename,
+    // Bara filnamnet – filename kan innehålla undermapp ("Tavlor/1.jpg")
+    filename: filename.split("/").pop(),
   });
   return { _type: "image", asset: { _type: "reference", _ref: asset._id } };
 }
@@ -83,6 +84,23 @@ const buyingInfo =
   "Betalning sker enkelt via Swish eller faktura, och verket levereras inom Sverige – " +
   "eller körs ut personligen efter överenskommelse.";
 
+// Konstverken. Speglar localArtworks i src/lib/localContent.ts – titlarna är
+// platshållare tills André döpt verken själv.
+const placeholderDescription =
+  "Original ur Andrés samling. Kontakta gärna för mer information om mått, skick och pris – " +
+  "skicka en förfrågan så återkommer jag.";
+
+const artworks = [
+  { slug: "havsmotiv-1", title: "Havsmotiv I", file: "Tavlor/1.jpg", technique: "Olja på duk" },
+  { slug: "havsmotiv-2", title: "Havsmotiv II", file: "Tavlor/2.jpg", technique: "Olja på duk" },
+  { slug: "havsmotiv-3", title: "Havsmotiv III", file: "Tavlor/3.jpg", technique: "Olja på duk" },
+  { slug: "lasande-man", title: "Läsande man", file: "Tavlor/4.jpg", technique: "Litografi" },
+  { slug: "havsmotiv-4", title: "Havsmotiv IV", file: "Tavlor/5.jpg", technique: "Olja på duk" },
+  { slug: "havsmotiv-5", title: "Havsmotiv V", file: "Tavlor/6.jpg", technique: "Olja på duk" },
+  { slug: "havsmotiv-6", title: "Havsmotiv VI", file: "Tavlor/7.jpg", technique: "Olja på duk" },
+  { slug: "portratt", title: "Porträtt", file: "Tavlor/8.jpg", technique: "Olja på duk" },
+];
+
 async function run() {
   console.log(`Seedar Sanity-projekt "${projectId}" (dataset: ${dataset})...\n`);
 
@@ -92,8 +110,8 @@ async function run() {
     uploadImage("Portrait-andre.jpg"),
   ]);
   await client.createOrReplace({
-    _id: "siteSettings",
-    _type: "siteSettings",
+    _id: "artSettings",
+    _type: "artSettings",
     name: "André Roslund",
     tagline: "Konst",
     aboutHeading: "Om konstnären",
@@ -109,7 +127,33 @@ async function run() {
   });
   console.log("  ✓ Sidinställningar");
 
-  console.log("\n✓ Klart! André kan logga in på /studio och lägga in sina konstverk.");
+  // Konstverken: bilderna laddas upp så André slipper göra det manuellt.
+  // Titlar och teknik är platshållare – mått, pris och rätt titel fyller han
+  // i själv i Studio. Kör med --skip-artworks för att bara seeda inställningar
+  // (t.ex. om han redan hunnit redigera verken och du inte vill skriva över).
+  if (process.argv.includes("--skip-artworks")) {
+    console.log("\nHoppar över konstverk (--skip-artworks).");
+  } else {
+    console.log("\nLaddar upp konstverk...");
+    for (const [i, art] of artworks.entries()) {
+      const image = await uploadImage(art.file);
+      if (!image) continue;
+      await client.createOrReplace({
+        _id: `artwork-${art.slug}`,
+        _type: "artwork",
+        title: art.title,
+        slug: { _type: "slug", current: art.slug },
+        technique: art.technique,
+        description: placeholderDescription,
+        status: "tillSalu",
+        order: i,
+        image,
+      });
+      console.log(`  ✓ ${art.title}`);
+    }
+  }
+
+  console.log("\n✓ Klart! André loggar in på /studio för att fylla i mått och pris.");
 }
 
 run().catch((err) => {

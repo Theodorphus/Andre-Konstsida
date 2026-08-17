@@ -7,6 +7,7 @@ const links = [
   { href: "/", label: "Hem" },
   { href: "/galleri", label: "Galleri" },
   { href: "/samlingen", label: "Samlingen" },
+  { href: "/bara-det-basta", label: "Bara det bästa" },
   { href: "/kontakt", label: "Kontakt" },
 ];
 
@@ -42,7 +43,8 @@ export default function Header({ name = "André Roslund" }: { name?: string }) {
           {name}
         </Link>
 
-        <nav className="hidden gap-8 text-sm uppercase tracking-wide md:flex">
+        {/* gap-5 på md – med fem poster ryms "Bara det bästa" inte med gap-8 */}
+        <nav className="hidden gap-5 text-sm uppercase tracking-wide md:flex lg:gap-8">
           {links.map((l) => (
             <Link
               key={l.href}

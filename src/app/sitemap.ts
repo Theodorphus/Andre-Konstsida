@@ -4,7 +4,13 @@ import { getArtworks } from "@/sanity/lib/queries";
 const baseUrl = "https://andre-art.se";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const routes = ["", "/galleri", "/samlingen", "/kontakt"];
+  const routes = [
+    "",
+    "/galleri",
+    "/samlingen",
+    "/bara-det-basta",
+    "/kontakt",
+  ];
   const now = new Date();
 
   const artworks = await getArtworks();

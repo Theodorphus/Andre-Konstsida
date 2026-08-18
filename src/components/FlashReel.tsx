@@ -10,10 +10,11 @@ import {
 } from "react";
 import type { BaraBastaItem } from "@/lib/baraBasta";
 
-/** Millisekunder per klipp i montaget. */
-const CUT_MS = 130;
-/** Antal klipp innan bildspelet landar. */
-const CUTS = 11;
+/** Millisekunder per bild i montaget. */
+const CUT_MS = 380;
+/** Övertoningen mellan två bilder. Kortare än CUT_MS, så att varje motiv hinner
+ *  stå still en stund innan nästa tar över. */
+const CROSSFADE_MS = 180;
 /** Nödutgång om någon bild aldrig rapporterar att den laddat. */
 const LOAD_TIMEOUT_MS = 2200;
 
@@ -40,19 +41,19 @@ function usePrefersReducedMotion() {
 }
 
 /**
- * Hero för "Bara det bästa": ett snabbt montage där alla bilder klipper förbi
- * och sedan landar på det första motivet i långsam ken-burns.
+ * Hero för "Bara det bästa": ett montage där alla bilder tonar förbi och sedan
+ * landar på det första motivet i långsam ken-burns.
  *
  * Två saker är medvetna och bör inte "förenklas" bort:
  *
- * 1. Alla bildrutor mörkas ner under montaget (brightness ~0.6). Klippen ligger
- *    på ca 7,7 per sekund, och utan nedtoningen skulle en vit produktbild växla
- *    mot en nästan svart över hela skärmen — precis den sorts luminansblink som
- *    WCAG 2.3.1 varnar för. Nedtoningen behåller tempot men plattar ut
- *    skillnaden mellan rutorna. Ljuset kommer tillbaka först när bilden landat.
+ * 1. Alla bildrutor mörkas ner under montaget (brightness ~0.6). Motiven växlar
+ *    mellan nästan vitt och nästan svart över hela skärmen, och nedtoningen
+ *    plattar ut skillnaden mellan rutorna — samma sorts luminansblink som WCAG
+ *    2.3.1 varnar för, här i lugnare takt (drygt två bilder per sekund, med
+ *    övertoning emellan). Ljuset kommer tillbaka först när bilden landat.
  * 2. Montaget startar först när alla bilder är dekodade, annars hackar det.
- *    Lågupplösta motiv får extra blur under klippen, vilket både döljer att de
- *    är små och förstärker rörelsen.
+ *    Lågupplösta motiv får extra blur under klippen, vilket döljer att de är
+ *    små.
  */
 export default function FlashReel({ items }: { items: BaraBastaItem[] }) {
   const reduced = usePrefersReducedMotion();
@@ -79,12 +80,15 @@ export default function FlashReel({ items }: { items: BaraBastaItem[] }) {
     clearTimers();
     setActive(0);
     setPhase("burst");
-    for (let i = 1; i <= CUTS; i++) {
+    // Ett varv genom motiven, inte fler: i den här takten blir en andra runda
+    // bara väntan innan rubriken får komma fram.
+    const cuts = Math.max(items.length - 1, 1);
+    for (let i = 1; i <= cuts; i++) {
       timers.current.push(
         window.setTimeout(() => setActive(i % items.length), i * CUT_MS),
       );
     }
-    timers.current.push(window.setTimeout(settle, (CUTS + 1) * CUT_MS));
+    timers.current.push(window.setTimeout(settle, (cuts + 1) * CUT_MS));
   }, [clearTimers, items.length, settle]);
 
   /** Startar montaget en gång, när bilderna är på plats. */
@@ -149,7 +153,7 @@ export default function FlashReel({ items }: { items: BaraBastaItem[] }) {
             style={{
               opacity: isActive ? 1 : 0,
               transition: bursting
-                ? "opacity 60ms linear"
+                ? `opacity ${CROSSFADE_MS}ms ease-in-out`
                 : "opacity 700ms cubic-bezier(0.22,1,0.36,1)",
             }}
           >
@@ -166,7 +170,7 @@ export default function FlashReel({ items }: { items: BaraBastaItem[] }) {
               }`}
               style={{
                 filter: bursting
-                  ? `brightness(0.62) saturate(1.15) blur(${softenSmall ? 14 : 3}px)`
+                  ? `brightness(0.62) saturate(1.15) blur(${softenSmall ? 12 : 2}px)`
                   : "brightness(1) saturate(1)",
                 transform: bursting ? "scale(1.1)" : undefined,
                 transition:

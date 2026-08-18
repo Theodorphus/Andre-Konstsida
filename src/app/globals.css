@@ -244,7 +244,8 @@ body::after {
     transparent
   );
   mix-blend-mode: screen;
-  animation: flashSweep 260ms linear infinite;
+  /* Ett svep per två bilder i montaget (CUT_MS i FlashReel). */
+  animation: flashSweep 760ms linear infinite;
 }
 
 /* Guldglöd under ett frilagt motiv, så att det svävar istället för att flyta. */

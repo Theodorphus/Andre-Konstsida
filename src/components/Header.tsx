@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import CartButton from "./shop/CartButton";
 
 const links = [
   { href: "/", label: "Hem" },
   { href: "/galleri", label: "Galleri" },
   { href: "/samlingen", label: "Samlingen" },
   { href: "/bara-det-basta", label: "Bara det bästa" },
+  { href: "/butik", label: "Butik" },
   { href: "/kontakt", label: "Kontakt" },
 ];
 
@@ -43,41 +45,45 @@ export default function Header({ name = "André Roslund" }: { name?: string }) {
           {name}
         </Link>
 
-        {/* gap-5 på md – med fem poster ryms "Bara det bästa" inte med gap-8 */}
-        <nav className="hidden gap-5 text-sm uppercase tracking-wide md:flex lg:gap-8">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="link-underline text-foreground/80 transition-colors hover:text-accent"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="flex items-center gap-5 lg:gap-7">
+          {/* Tätare på md – sex poster plus varukorgen ryms annars inte */}
+          <nav className="hidden gap-4 text-sm uppercase tracking-wide md:flex lg:gap-8">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="link-underline text-foreground/80 transition-colors hover:text-accent"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
 
-        <button
-          type="button"
-          aria-label="Meny"
-          className="group md:hidden"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span
-            className={`block h-px w-7 bg-accent transition-all duration-300 ${
-              open ? "translate-y-[5px] rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`mt-1.5 block h-px w-7 bg-accent transition-all duration-300 ${
-              open ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`mt-1.5 block h-px w-7 bg-accent transition-all duration-300 ${
-              open ? "-translate-y-[7px] -rotate-45" : ""
-            }`}
-          />
-        </button>
+          <CartButton />
+
+          <button
+            type="button"
+            aria-label="Meny"
+            className="group md:hidden"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span
+              className={`block h-px w-7 bg-accent transition-all duration-300 ${
+                open ? "translate-y-[5px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`mt-1.5 block h-px w-7 bg-accent transition-all duration-300 ${
+                open ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`mt-1.5 block h-px w-7 bg-accent transition-all duration-300 ${
+                open ? "-translate-y-[7px] -rotate-45" : ""
+              }`}
+            />
+          </button>
+        </div>
       </div>
 
       {/* Mobilmeny */}

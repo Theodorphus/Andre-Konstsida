@@ -39,6 +39,7 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
             <li><Link href="/" className="hover:text-accent">Hem</Link></li>
             <li><Link href="/galleri" className="hover:text-accent">Galleri</Link></li>
             <li><Link href="/samlingen" className="hover:text-accent">Samlingen</Link></li>
+            <li><Link href="/butik" className="hover:text-accent">Butik</Link></li>
             <li><Link href="/kontakt" className="hover:text-accent">Kontakt</Link></li>
             {authorSite && (
               <li>

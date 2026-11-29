@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProductCard from "@/components/shop/ProductCard";
-import { FREE_SHIPPING_FROM, SHIPPING_FEE, products } from "@/lib/shop";
+import {
+  FREE_SHIPPING_FROM,
+  SHIPPING_FEE,
+  SHOP_NAME,
+  products,
+} from "@/lib/shop";
 
 export const metadata: Metadata = {
-  title: "Butik – akvarellpapper & färger",
+  title: SHOP_NAME,
   description:
     "Akvarellpapper och färger i konstnärskvalitet – helt nya, i obrutna originalförpackningar och upp till 30 % under rekommenderat pris.",
 };
@@ -48,10 +53,12 @@ export default function ShopPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 pt-32 pb-24">
       <Reveal as="header" className="mb-14 max-w-2xl">
-        <h1 className="hero-name font-display text-4xl sm:text-5xl">Butik</h1>
+        <h1 className="hero-name font-display text-4xl sm:text-5xl">
+          {SHOP_NAME}
+        </h1>
         <div className="mt-5 h-px w-24 bg-[linear-gradient(90deg,var(--accent),transparent)]" />
         <p className="mt-6 text-sm uppercase tracking-[0.3em] text-accent/80">
-          Akvarellpapper & färger
+          Akvarellmaterial i konstnärskvalitet
         </p>
         <p className="mt-4 leading-relaxed text-muted">
           Vi köper in kvalitetsmaterial direkt från utlandet och oöppnade

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { FREE_SHIPPING_FROM, SHIPPING_FEE } from "@/lib/shop";
+import { FREE_SHIPPING_FROM, SHIPPING_FEE, SHOP_NAME } from "@/lib/shop";
 
 export const metadata: Metadata = {
-  title: "Köpvillkor",
-  description: "Köpvillkor, frakt, betalning och ångerrätt för butiken.",
+  title: `Köpvillkor – ${SHOP_NAME}`,
+  description: `Köpvillkor, frakt, betalning och ångerrätt för ${SHOP_NAME}.`,
 };
 
 // UTKAST: texterna inom [hakparenteser] fylls i när firman är registrerad.
@@ -60,7 +60,8 @@ const sections = [
 ];
 
 const company = [
-  { label: "Företag", value: "[Företagsnamn]" },
+  { label: "Butik", value: SHOP_NAME },
+  { label: "Företag", value: "[Firmanamn], enskild firma" },
   { label: "Org.nr", value: "[XXXXXX-XXXX] · Godkänd för F-skatt" },
   { label: "Momsreg.nr", value: "[SEXXXXXXXXXX01]" },
   { label: "Adress", value: "[Gatuadress, postnummer och ort]" },
@@ -77,13 +78,14 @@ export default function TermsPage() {
           href="/butik"
           className="text-sm uppercase tracking-wide link-underline text-muted"
         >
-          ← Tillbaka till butiken
+          ← {SHOP_NAME}
         </Link>
       </Reveal>
 
       <Reveal as="header" className="mb-14">
         <h1 className="hero-name font-display text-4xl sm:text-5xl">Köpvillkor</h1>
         <div className="mt-5 h-px w-24 bg-[linear-gradient(90deg,var(--accent),transparent)]" />
+        <p className="mt-5 text-muted">Villkoren gäller för köp i {SHOP_NAME}.</p>
       </Reveal>
 
       <div className="space-y-12">

@@ -28,6 +28,8 @@ export interface ShopProduct {
   art: ProductArtConfig;
 }
 
+export const SHOP_NAME = "Saras färger och papper";
+
 export const SHIPPING_FEE = 49;
 export const FREE_SHIPPING_FROM = 700;
 /** Vid så här få kvar visas "Endast X kvar". */

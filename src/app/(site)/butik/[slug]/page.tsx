@@ -9,6 +9,7 @@ import {
   FREE_SHIPPING_FROM,
   LOW_STOCK_LIMIT,
   SHIPPING_FEE,
+  SHOP_NAME,
   getProduct,
   products,
 } from "@/lib/shop";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProduct(slug);
   if (!product) return { title: "Produkten saknas" };
   return {
-    title: `${product.brand} ${product.name}`,
+    title: `${product.brand} ${product.name} – ${SHOP_NAME}`,
     description: product.description,
   };
 }
@@ -64,7 +65,7 @@ export default async function ProductPage({ params }: Props) {
             href="/butik"
             className="text-sm uppercase tracking-wide link-underline text-muted"
           >
-            ← Tillbaka till butiken
+            ← {SHOP_NAME}
           </Link>
         </Reveal>
 

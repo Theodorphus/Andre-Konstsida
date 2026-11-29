@@ -4,6 +4,11 @@ import ProductArt from "./ProductArt";
 
 interface Props {
   product: ShopProduct;
+  /**
+   * Var bilden visas. Ger SVG-reserven unika id:n – samma produkt kan synas
+   * både på sidan och i varukorgen samtidigt.
+   */
+  variant: "card" | "main" | "cart";
   sizes: string;
   priority?: boolean;
   className?: string;
@@ -11,6 +16,7 @@ interface Props {
 
 export default function ProductImage({
   product,
+  variant,
   sizes,
   priority = false,
   className = "",
@@ -30,7 +36,7 @@ export default function ProductImage({
         />
       ) : (
         <ProductArt
-          uid={`product-${product.slug}`}
+          uid={`${variant}-${product.slug}`}
           art={product.art}
           label={alt}
           className="h-full w-full"

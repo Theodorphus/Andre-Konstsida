@@ -117,6 +117,7 @@ export default function CartDrawer() {
                   >
                     <ProductImage
                       product={product}
+                      variant="cart"
                       sizes="80px"
                       className="block w-full"
                     />

@@ -5,7 +5,12 @@
  * (så att kunden kan lägga in dem själv i Studio). Lagersaldona är påhittade.
  * Betalning (Stripe) kopplas på senare – varukorgen sparas än så länge bara
  * i besökarens webbläsare.
+ *
+ * Produktbilder: lägg originalen i public/images/butik/_original/ och kör
+ * `npm run prep:butik` – då kopplas de in automatiskt via shopImages.ts.
  */
+
+import { productImages } from "./shopImages";
 
 export type ProductArtConfig =
   | { kind: "block"; wash: string[] }
@@ -26,7 +31,7 @@ export interface ShopProduct {
   stock: number;
   /** Illustration som visas tills riktiga produktfoton finns. */
   art: ProductArtConfig;
-  /** Bearbetat produktfoto, om originalbild finns. */
+  /** Bearbetad produktbild – sätts automatiskt från shopImages.ts. */
   image?: string;
   /** Saklig alternativtext för produktfotot. */
   imageAlt?: string;
@@ -39,7 +44,7 @@ export const FREE_SHIPPING_FROM = 700;
 /** Vid så här få kvar visas "Endast X kvar". */
 export const LOW_STOCK_LIMIT = 3;
 
-export const products: ShopProduct[] = [
+const productData: ShopProduct[] = [
   {
     slug: "arches-akvarellblock-300g",
     brand: "Arches",
@@ -58,6 +63,7 @@ export const products: ShopProduct[] = [
     price: 275,
     listPrice: 395,
     stock: 8,
+    imageAlt: "Akvarellblock med mörkblått omslag och ett synligt ark med struktur.",
     art: {
       kind: "block",
       wash: ["#3c7fc0", "#c75a86", "#d9a441", "#2e4aa6"],
@@ -80,6 +86,7 @@ export const products: ShopProduct[] = [
     price: 595,
     listPrice: 850,
     stock: 3,
+    imageAlt: "Öppen svart metallask med tolv akvarellfärger.",
     art: {
       kind: "set",
       tin: "black",
@@ -107,6 +114,7 @@ export const products: ShopProduct[] = [
     price: 665,
     listPrice: 950,
     stock: 2,
+    imageAlt: "Öppen silverfärgad metallask med tolv akvarellfärger.",
     art: {
       kind: "set",
       tin: "silver",
@@ -118,6 +126,11 @@ export const products: ShopProduct[] = [
     },
   },
 ];
+
+export const products: ShopProduct[] = productData.map((p) => ({
+  ...p,
+  image: p.image ?? productImages[p.slug],
+}));
 
 export function getProduct(slug: string): ShopProduct | undefined {
   return products.find((p) => p.slug === slug);

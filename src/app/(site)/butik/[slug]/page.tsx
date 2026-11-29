@@ -74,6 +74,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="border border-line bg-white/[0.02] p-3 sm:p-4">
               <ProductImage
                 product={product}
+                variant="main"
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="w-full"

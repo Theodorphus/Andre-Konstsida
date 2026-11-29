@@ -19,6 +19,7 @@ export default function ProductCard({ product }: { product: ShopProduct }) {
         <div className="tile !aspect-[4/5]">
           <ProductImage
             product={product}
+            variant="card"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
             className={`product-art h-full w-full ${stock === 0 ? "opacity-60 saturate-50" : ""}`}
           />

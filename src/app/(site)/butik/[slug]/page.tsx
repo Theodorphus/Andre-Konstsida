@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
-import ProductArt from "@/components/shop/ProductArt";
+import ProductImage from "@/components/shop/ProductImage";
 import ProductCard from "@/components/shop/ProductCard";
 import AddToCartButton from "@/components/shop/AddToCartButton";
 import {
@@ -72,13 +72,16 @@ export default async function ProductPage({ params }: Props) {
         <div className="grid gap-12 md:grid-cols-2 lg:gap-16">
           <Reveal>
             <div className="border border-line bg-white/[0.02] p-3 sm:p-4">
-              <ProductArt
-                uid={`main-${product.slug}`}
-                art={product.art}
-                label={`Illustration av ${product.brand} ${product.name}`}
-                className="block h-auto w-full"
+              <ProductImage
+                product={product}
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="w-full"
               />
             </div>
+            <p className="mt-2 text-xs text-muted">
+              Bilden är en illustration – förpackningen kan se annorlunda ut.
+            </p>
           </Reveal>
 
           <Reveal delay={120}>

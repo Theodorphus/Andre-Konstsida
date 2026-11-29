@@ -38,6 +38,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# butikens originalbilder (endast bearbetade WebP-bilder ska distribueras)
+/public/images/butik/_original/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

@@ -26,6 +26,10 @@ export interface ShopProduct {
   stock: number;
   /** Illustration som visas tills riktiga produktfoton finns. */
   art: ProductArtConfig;
+  /** Bearbetat produktfoto, om originalbild finns. */
+  image?: string;
+  /** Saklig alternativtext för produktfotot. */
+  imageAlt?: string;
 }
 
 export const SHOP_NAME = "Saras färger och papper";

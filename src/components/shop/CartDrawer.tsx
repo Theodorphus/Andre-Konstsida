@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useCart } from "./CartProvider";
-import ProductArt from "./ProductArt";
+import ProductImage from "./ProductImage";
 import { FREE_SHIPPING_FROM } from "@/lib/shop";
 import { formatPrice } from "@/lib/artwork";
 
@@ -115,11 +115,10 @@ export default function CartDrawer() {
                     onClick={close}
                     className="block w-20 shrink-0 self-start overflow-hidden border border-line"
                   >
-                    <ProductArt
-                      uid={`cart-${product.slug}`}
-                      art={product.art}
-                      label={`Illustration av ${product.brand} ${product.name}`}
-                      className="block aspect-[4/5] h-auto w-full"
+                    <ProductImage
+                      product={product}
+                      sizes="80px"
+                      className="block w-full"
                     />
                   </Link>
 

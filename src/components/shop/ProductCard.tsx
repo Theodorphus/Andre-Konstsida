@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ProductArt from "./ProductArt";
+import ProductImage from "./ProductImage";
 import AddToCartButton from "./AddToCartButton";
 import { LOW_STOCK_LIMIT, type ShopProduct } from "@/lib/shop";
 import { formatPrice } from "@/lib/artwork";
@@ -17,10 +17,9 @@ export default function ProductCard({ product }: { product: ShopProduct }) {
     <article className="group flex h-full flex-col">
       <Link href={`/butik/${product.slug}`} className="block">
         <div className="tile !aspect-[4/5]">
-          <ProductArt
-            uid={`card-${product.slug}`}
-            art={product.art}
-            label={`Illustration av ${product.brand} ${product.name}`}
+          <ProductImage
+            product={product}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
             className={`product-art h-full w-full ${stock === 0 ? "opacity-60 saturate-50" : ""}`}
           />
           {badge && (

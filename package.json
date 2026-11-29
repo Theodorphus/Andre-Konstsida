@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "node scripts/seed.mjs",
-    "prep:bara": "node scripts/prep-bara-basta.mjs"
+    "prep:bara": "node scripts/prep-bara-basta.mjs",
+    "prep:butik": "node scripts/prep-butik.mjs"
   },
   "dependencies": {
     "@sanity/image-url": "^2.1.1",

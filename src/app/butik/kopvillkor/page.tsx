@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import { FREE_SHIPPING_FROM, SHIPPING_FEE, SHOP_NAME } from "@/lib/shop";
 
 export const metadata: Metadata = {
-  title: `Köpvillkor – ${SHOP_NAME}`,
+  title: "Köpvillkor",
   description: `Köpvillkor, frakt, betalning och ångerrätt för ${SHOP_NAME}.`,
 };
 
@@ -72,18 +72,18 @@ const company = [
 
 export default function TermsPage() {
   return (
-    <section className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+    <section className="mx-auto max-w-3xl px-6 pt-10 pb-24 sm:pt-12">
       <Reveal className="mb-10">
         <Link
           href="/butik"
           className="text-sm uppercase tracking-wide link-underline text-muted"
         >
-          ← {SHOP_NAME}
+          ← Hela sortimentet
         </Link>
       </Reveal>
 
       <Reveal as="header" className="mb-14">
-        <h1 className="hero-name font-display text-4xl sm:text-5xl">Köpvillkor</h1>
+        <h1 className="shop-title text-4xl sm:text-5xl">Köpvillkor</h1>
         <div className="mt-5 h-px w-24 bg-[linear-gradient(90deg,var(--accent),transparent)]" />
         <p className="mt-5 text-muted">Villkoren gäller för köp i {SHOP_NAME}.</p>
       </Reveal>
@@ -91,7 +91,7 @@ export default function TermsPage() {
       <div className="space-y-12">
         {sections.map((s) => (
           <Reveal key={s.title}>
-            <h2 className="font-display text-2xl text-accent">{s.title}</h2>
+            <h2 className="font-display text-2xl text-foreground">{s.title}</h2>
             <div className="mt-3 space-y-3 leading-relaxed text-muted">
               {s.body.map((p) => (
                 <p key={p}>{p}</p>
@@ -101,15 +101,18 @@ export default function TermsPage() {
         ))}
 
         <Reveal>
-          <div className="border border-line bg-white/[0.02] px-6 py-7">
-            <h2 className="font-display text-2xl text-accent">
+          <div
+            id="foretag"
+            className="scroll-mt-28 border border-line bg-[var(--surface)] px-6 py-7"
+          >
+            <h2 className="font-display text-2xl text-foreground">
               Företagsuppgifter & kundservice
             </h2>
             <dl className="mt-5 grid gap-x-8 gap-y-2.5 text-sm sm:grid-cols-[8rem_1fr]">
               {company.map((c) => (
                 <div key={c.label} className="contents">
-                  <dt className="text-accent/70">{c.label}</dt>
-                  <dd className="text-muted">{c.value}</dd>
+                  <dt className="text-muted">{c.label}</dt>
+                  <dd className="text-foreground">{c.value}</dd>
                 </div>
               ))}
             </dl>

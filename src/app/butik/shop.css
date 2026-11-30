@@ -1,0 +1,148 @@
+/*
+ * Saras färger och papper – butikens eget tema.
+ *
+ * Butiken ska kännas som en egen sajt, skild från konstsidan: ljust
+ * akvarellpapper, varm tusch och bränd sienna i stället för marinblått och
+ * guld. Allt är scopat under .shop (sätts i butik/layout.tsx), så inget
+ * läcker in i resten av andre-art.
+ *
+ * Vill ni justera färgerna räcker det att ändra variablerna nedan –
+ * komponenterna (text-accent, border-line, bg-[var(--surface)] …) följer med.
+ * Alla textfärger klarar WCAG AA (≥ 4,5:1) mot både papper och yta.
+ */
+
+.shop {
+  --background: #f5efe3; /* akvarellpapper */
+  --surface: #fbf8f1; /* ljusare yta: kort, varukorg, rutor */
+  --foreground: #2a241e; /* varm tusch */
+  --muted: #6b6055; /* brödtext */
+  --accent: #a4472a; /* bränd sienna */
+  --accent-soft: #87391f; /* hover – mörkare på ljus botten */
+  --accent-deep: #87391f;
+  --line: rgba(42, 36, 30, 0.14);
+  --footer-bg: #ebe3d2;
+  /* Laveringsfärger för dekor (logga, bakgrundstoner) */
+  --wash-sienna: #c2603d;
+  --wash-ochre: #d9a441;
+  --wash-blue: #5d7fae;
+
+  /* Eget rubriktypsnitt – laddas i butik/layout.tsx */
+  --font-display: var(--font-shop-display);
+
+  color-scheme: light;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Täck även ytan utanför innehållet (t.ex. överscroll) med papper */
+body:has(> .shop) {
+  background: #f5efe3;
+}
+
+.shop ::selection {
+  background: rgba(164, 71, 42, 0.2);
+}
+
+.shop :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Typografi ---------- */
+
+.shop-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--foreground);
+}
+
+.shop-eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+}
+
+/* ---------- Laveringar bakom introt ---------- */
+
+.shop-wash {
+  position: absolute;
+  inset: -3rem 0 auto auto;
+  width: min(34rem, 80vw);
+  height: 24rem;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(40% 45% at 30% 40%, rgba(194, 96, 61, 0.22), transparent 70%),
+    radial-gradient(35% 40% at 65% 35%, rgba(217, 164, 65, 0.24), transparent 70%),
+    radial-gradient(40% 45% at 52% 68%, rgba(93, 127, 174, 0.18), transparent 70%);
+  filter: blur(14px);
+}
+
+/* ---------- Produktkort ---------- */
+
+.shop-tile {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(42, 36, 30, 0.06),
+    0 18px 40px -30px rgba(42, 36, 30, 0.5);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+.shop-tile .product-art {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .shop-tile {
+  transform: translateY(-4px);
+  box-shadow:
+    0 1px 2px rgba(42, 36, 30, 0.08),
+    0 28px 50px -30px rgba(42, 36, 30, 0.6);
+}
+.group:hover .shop-tile .product-art {
+  transform: scale(1.04);
+}
+
+/* ---------- Knappar ---------- */
+
+/* Fylld primärknapp; mörkare sienna sveper in vid hover */
+.btn-shop {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+  transition: box-shadow 0.4s ease;
+}
+.btn-shop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-deep);
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+.btn-shop:hover {
+  box-shadow: 0 10px 26px -14px rgba(135, 57, 31, 0.7);
+}
+.btn-shop:hover::before {
+  transform: translateX(0);
+}
+
+/* ---------- Avdelare ---------- */
+
+.shop-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(42, 36, 30, 0.22),
+    transparent
+  );
+}

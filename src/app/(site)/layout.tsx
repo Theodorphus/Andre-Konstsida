@@ -1,9 +1,9 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { CartProvider } from "@/components/shop/CartProvider";
-import CartDrawer from "@/components/shop/CartDrawer";
 import { getSettings } from "@/sanity/lib/queries";
 
+// Butiken (/butik) ligger utanför den här gruppen med eget skal – se
+// src/app/butik/layout.tsx.
 export default async function SiteLayout({
   children,
 }: {
@@ -12,11 +12,10 @@ export default async function SiteLayout({
   const settings = await getSettings();
 
   return (
-    <CartProvider>
+    <>
       <Header name={settings?.name ?? "André Roslund"} />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
-      <CartDrawer />
-    </CartProvider>
+    </>
   );
 }

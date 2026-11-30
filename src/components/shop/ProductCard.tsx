@@ -16,7 +16,7 @@ export default function ProductCard({ product }: { product: ShopProduct }) {
   return (
     <article className="group flex h-full flex-col">
       <Link href={`/butik/${product.slug}`} className="block">
-        <div className="tile !aspect-[4/5]">
+        <div className="shop-tile aspect-[4/5]">
           <ProductImage
             product={product}
             variant="card"
@@ -24,17 +24,17 @@ export default function ProductCard({ product }: { product: ShopProduct }) {
             className={`product-art h-full w-full ${stock === 0 ? "opacity-60 saturate-50" : ""}`}
           />
           {badge && (
-            <span className="absolute left-3 top-3 border border-line bg-[var(--background)]/85 px-3 py-1 text-xs uppercase tracking-widest text-accent backdrop-blur-sm">
+            <span className="absolute left-3 top-3 bg-[var(--surface)]/90 px-3 py-1 text-xs uppercase tracking-widest text-accent shadow-sm backdrop-blur-sm">
               {badge}
             </span>
           )}
         </div>
 
         <div className="mt-5">
-          <p className="text-xs uppercase tracking-[0.25em] text-accent/70">
+          <p className="text-xs uppercase tracking-[0.25em] text-muted">
             {product.brand}
           </p>
-          <h3 className="mt-1.5 font-display text-xl leading-tight text-accent transition-colors duration-300 group-hover:text-[var(--accent-soft)]">
+          <h3 className="mt-1.5 font-display text-xl leading-tight text-foreground transition-colors duration-300 group-hover:text-accent">
             {product.name}
           </h3>
           <p className="mt-1 text-sm text-muted">{product.tagline}</p>

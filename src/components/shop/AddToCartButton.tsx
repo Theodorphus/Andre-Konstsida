@@ -39,7 +39,7 @@ export default function AddToCartButton({
             aria-label="Minska antal"
             onClick={() => setQty(Math.max(1, amount - 1))}
             disabled={amount <= 1}
-            className="h-full px-3 text-lg text-accent sm:px-4 transition-colors hover:bg-white/[0.04] disabled:opacity-30"
+            className="h-full px-3 text-lg text-accent sm:px-4 transition-colors hover:bg-black/[0.04] disabled:opacity-30"
           >
             −
           </button>
@@ -51,7 +51,7 @@ export default function AddToCartButton({
             aria-label="Öka antal"
             onClick={() => setQty(Math.min(available, amount + 1))}
             disabled={amount >= available}
-            className="h-full px-3 text-lg text-accent sm:px-4 transition-colors hover:bg-white/[0.04] disabled:opacity-30"
+            className="h-full px-3 text-lg text-accent sm:px-4 transition-colors hover:bg-black/[0.04] disabled:opacity-30"
           >
             +
           </button>
@@ -64,7 +64,7 @@ export default function AddToCartButton({
           add(slug, amount);
           setQty(1);
         }}
-        className="btn-gold isolate flex-1 whitespace-nowrap px-4 py-3.5 text-xs uppercase tracking-[0.16em] sm:px-6 sm:tracking-[0.2em] disabled:pointer-events-none disabled:opacity-40"
+        className="btn-shop isolate flex-1 whitespace-nowrap px-4 py-3.5 text-xs uppercase tracking-[0.16em] sm:px-6 sm:tracking-[0.2em] disabled:pointer-events-none disabled:opacity-40"
       >
         {label}
       </button>

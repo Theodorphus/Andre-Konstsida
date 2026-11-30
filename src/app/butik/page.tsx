@@ -9,11 +9,8 @@ import {
   products,
 } from "@/lib/shop";
 
-export const metadata: Metadata = {
-  title: SHOP_NAME,
-  description:
-    "Akvarellpapper och färger i konstnärskvalitet – helt nya, i obrutna originalförpackningar och upp till 30 % under rekommenderat pris.",
-};
+// Titel och beskrivning ärvs från butik/layout.tsx.
+export const metadata: Metadata = {};
 
 const promises = [
   {
@@ -50,17 +47,17 @@ const terms = [
 ];
 
 export default function ShopPage() {
+  const [first, ...rest] = SHOP_NAME.split(" ");
+
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-32 pb-24">
-      <Reveal as="header" className="mb-14 max-w-2xl">
-        <h1 className="hero-name font-display text-4xl sm:text-5xl">
-          {SHOP_NAME}
+    <section className="relative mx-auto max-w-6xl overflow-x-clip px-6 pt-16 pb-24 sm:pt-20">
+      <div aria-hidden className="shop-wash" />
+      <Reveal as="header" className="relative z-10 mb-14 max-w-2xl">
+        <p className="shop-eyebrow">Akvarellmaterial i konstnärskvalitet</p>
+        <h1 className="shop-title mt-4 text-5xl sm:text-6xl">
+          <span className="italic text-accent">{first}</span> {rest.join(" ")}
         </h1>
-        <div className="mt-5 h-px w-24 bg-[linear-gradient(90deg,var(--accent),transparent)]" />
-        <p className="mt-6 text-sm uppercase tracking-[0.3em] text-accent/80">
-          Akvarellmaterial i konstnärskvalitet
-        </p>
-        <p className="mt-4 leading-relaxed text-muted">
+        <p className="mt-6 text-lg leading-relaxed text-muted">
           Vi köper in kvalitetsmaterial direkt från utlandet och oöppnade
           partier från konstnärsateljéer. Utan dyra butikslokaler eller
           mellanhänder kan vi erbjuda papper och färger i konstnärskvalitet till
@@ -68,19 +65,17 @@ export default function ShopPage() {
         </p>
       </Reveal>
 
-      <Reveal className="mb-20 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <Reveal className="relative z-10 mb-20 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {promises.map((p) => (
-          <div key={p.title} className="bg-[var(--background)] px-5 py-6">
-            <p className="font-display text-lg text-accent">{p.title}</p>
+          <div key={p.title} className="bg-[var(--surface)] px-5 py-6">
+            <p className="font-display text-lg text-foreground">{p.title}</p>
             <p className="mt-1.5 text-sm text-muted">{p.body}</p>
           </div>
         ))}
       </Reveal>
 
       <Reveal className="mb-10">
-        <h2 className="font-display text-3xl text-accent sm:text-4xl">
-          Utvalt sortiment
-        </h2>
+        <h2 className="shop-title text-3xl sm:text-4xl">Utvalt sortiment</h2>
       </Reveal>
 
       <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
@@ -91,12 +86,12 @@ export default function ShopPage() {
         ))}
       </div>
 
-      <div className="section-divider mt-24" />
+      <div className="shop-divider mt-24" />
       <div className="grid gap-10 pt-16 sm:grid-cols-3">
         {terms.map((t, i) => (
           <Reveal key={t.title} delay={i * 120}>
             <div className="border-l-2 border-accent pl-6">
-              <h3 className="font-display text-xl text-accent">{t.title}</h3>
+              <h3 className="font-display text-xl text-foreground">{t.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{t.body}</p>
             </div>
           </Reveal>

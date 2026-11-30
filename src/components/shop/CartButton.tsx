@@ -1,20 +1,16 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useCart } from "./CartProvider";
 
-/** Varukorgsikon i headern – visas i butiken, eller överallt om korgen har varor. */
+/** Varukorgsikon i butikens header. */
 export default function CartButton() {
   const { count, setOpen } = useCart();
-  const pathname = usePathname();
-  if (!pathname?.startsWith("/butik") && count === 0) return null;
-
   return (
     <button
       type="button"
       onClick={() => setOpen(true)}
       aria-label={`Öppna varukorgen (${count} ${count === 1 ? "vara" : "varor"})`}
-      className="relative text-accent transition-colors hover:text-[var(--accent-soft)]"
+      className="relative text-foreground transition-colors hover:text-accent"
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
@@ -31,7 +27,7 @@ export default function CartButton() {
         />
       </svg>
       {count > 0 && (
-        <span className="absolute -right-2.5 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold text-[var(--background)] tabular-nums">
+        <span className="absolute -right-2.5 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold text-[var(--surface)] tabular-nums">
           {count}
         </span>
       )}

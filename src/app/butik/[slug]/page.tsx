@@ -9,7 +9,6 @@ import {
   FREE_SHIPPING_FROM,
   LOW_STOCK_LIMIT,
   SHIPPING_FEE,
-  SHOP_NAME,
   getProduct,
   products,
 } from "@/lib/shop";
@@ -28,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProduct(slug);
   if (!product) return { title: "Produkten saknas" };
   return {
-    title: `${product.brand} ${product.name} – ${SHOP_NAME}`,
+    title: `${product.brand} ${product.name}`,
     description: product.description,
   };
 }
@@ -43,7 +42,13 @@ function StockNote({ stock }: { stock: number }) {
   return (
     <p className="mt-5 flex items-center gap-2.5 text-sm text-foreground/90">
       <span
-        className={`h-2 w-2 rounded-full ${stock === 0 ? "bg-muted/50" : "bg-accent"}`}
+        className={`h-2 w-2 rounded-full ${
+          stock === 0
+            ? "bg-muted/50"
+            : stock <= LOW_STOCK_LIMIT
+              ? "bg-accent"
+              : "bg-[#4f7a4a]"
+        }`}
       />
       {text}
     </p>
@@ -59,19 +64,19 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 pt-32 pb-20">
+      <section className="mx-auto max-w-6xl px-6 pt-10 pb-20 sm:pt-12">
         <Reveal className="mb-10">
           <Link
             href="/butik"
             className="text-sm uppercase tracking-wide link-underline text-muted"
           >
-            ← {SHOP_NAME}
+            ← Hela sortimentet
           </Link>
         </Reveal>
 
         <div className="grid gap-12 md:grid-cols-2 lg:gap-16">
           <Reveal>
-            <div className="border border-line bg-white/[0.02] p-3 sm:p-4">
+            <div className="border border-line bg-[var(--surface)] p-3 sm:p-4">
               <ProductImage
                 product={product}
                 variant="main"
@@ -86,17 +91,15 @@ export default async function ProductPage({ params }: Props) {
           </Reveal>
 
           <Reveal delay={120}>
-            <p className="text-sm uppercase tracking-[0.3em] text-accent/80">
-              {product.brand}
-            </p>
-            <h1 className="hero-name mt-3 font-display text-4xl sm:text-5xl">
+            <p className="shop-eyebrow">{product.brand}</p>
+            <h1 className="shop-title mt-3 text-4xl sm:text-5xl">
               {product.name}
             </h1>
             <div className="mt-5 h-px w-24 bg-[linear-gradient(90deg,var(--accent),transparent)]" />
             <p className="mt-5 text-muted">{product.tagline}</p>
 
             <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <p className="font-display text-3xl text-accent">
+              <p className="font-display text-3xl text-foreground">
                 {formatPrice(product.price)}
               </p>
               {product.listPrice != null && (
@@ -105,7 +108,7 @@ export default async function ProductPage({ params }: Props) {
                 </p>
               )}
             </div>
-            <p className="mt-1 text-xs text-muted/70">Inkl. moms</p>
+            <p className="mt-1 text-xs text-muted">Inkl. moms</p>
 
             <StockNote stock={product.stock} />
 
@@ -131,7 +134,7 @@ export default async function ProductPage({ params }: Props) {
               </li>
             </ul>
 
-            <h2 className="mt-10 text-xs uppercase tracking-[0.3em] text-accent/80">
+            <h2 className="shop-eyebrow mt-10">
               Detaljer
             </h2>
             <ul className="mt-4 space-y-2 text-sm text-muted">
@@ -148,10 +151,10 @@ export default async function ProductPage({ params }: Props) {
 
       {others.length > 0 && (
         <section>
-          <div className="section-divider mx-auto max-w-6xl" />
+          <div className="shop-divider mx-auto max-w-6xl" />
           <div className="mx-auto max-w-6xl px-6 py-20">
             <Reveal className="mb-10 flex items-end justify-between">
-              <h2 className="font-display text-3xl text-accent">Mer i butiken</h2>
+              <h2 className="shop-title text-3xl">Mer i butiken</h2>
               <Link
                 href="/butik"
                 className="text-sm uppercase tracking-wide link-underline text-muted"

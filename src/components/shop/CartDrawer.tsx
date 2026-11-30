@@ -38,7 +38,7 @@ export default function CartDrawer() {
     >
       <div
         onClick={close}
-        className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-[var(--foreground)]/40 backdrop-blur-sm transition-opacity duration-500 ${
           open ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -47,12 +47,13 @@ export default function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Varukorg"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-line bg-[var(--background)] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          open ? "translate-x-0" : "translate-x-full"
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-line bg-[var(--surface)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          // Skuggan bara när korgen är öppen – annars syns den i högerkanten
+          open ? "translate-x-0 shadow-2xl" : "translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
-          <h2 className="font-display text-2xl text-accent">Varukorg</h2>
+          <h2 className="font-display text-2xl text-foreground">Varukorg</h2>
           <button
             ref={closeRef}
             type="button"
@@ -73,14 +74,14 @@ export default function CartDrawer() {
 
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <p className="font-display text-xl text-accent">Varukorgen är tom</p>
+            <p className="font-display text-xl text-foreground">Varukorgen är tom</p>
             <p className="mt-2 text-sm text-muted">
               Titta in i butiken – partierna är begränsade.
             </p>
             <Link
               href="/butik"
               onClick={close}
-              className="btn-gold isolate mt-6 px-6 py-3 text-xs uppercase tracking-[0.2em]"
+              className="btn-shop isolate mt-6 px-6 py-3 text-xs uppercase tracking-[0.2em]"
             >
               Till butiken
             </Link>
@@ -124,10 +125,10 @@ export default function CartDrawer() {
                   </Link>
 
                   <div className="flex flex-1 flex-col">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-accent/70">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
                       {product.brand}
                     </p>
-                    <p className="font-display text-lg leading-tight text-accent">
+                    <p className="font-display text-lg leading-tight text-foreground">
                       {product.name}
                     </p>
 
@@ -137,7 +138,7 @@ export default function CartDrawer() {
                           type="button"
                           aria-label={`Minska antal ${product.name}`}
                           onClick={() => setQty(product.slug, qty - 1)}
-                          className="px-2.5 py-1 text-accent hover:bg-white/[0.04]"
+                          className="px-2.5 py-1 text-accent hover:bg-black/[0.04]"
                         >
                           −
                         </button>
@@ -147,7 +148,7 @@ export default function CartDrawer() {
                           aria-label={`Öka antal ${product.name}`}
                           onClick={() => setQty(product.slug, qty + 1)}
                           disabled={qty >= product.stock}
-                          className="px-2.5 py-1 text-accent hover:bg-white/[0.04] disabled:opacity-30"
+                          className="px-2.5 py-1 text-accent hover:bg-black/[0.04] disabled:opacity-30"
                         >
                           +
                         </button>
@@ -179,18 +180,18 @@ export default function CartDrawer() {
                     {shipping === 0 ? "Fri frakt" : formatPrice(shipping)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-line pt-3 font-display text-xl text-accent">
+                <div className="flex justify-between border-t border-line pt-3 font-display text-xl text-foreground">
                   <dt>Totalt</dt>
                   <dd className="tabular-nums">{formatPrice(subtotal + shipping)}</dd>
                 </div>
               </dl>
-              <p className="mt-1 text-right text-xs text-muted/70">inkl. moms</p>
+              <p className="mt-1 text-right text-xs text-muted">inkl. moms</p>
 
               {/* Kopplas till Stripe Checkout i nästa steg */}
               <button
                 type="button"
                 disabled
-                className="btn-gold isolate mt-6 w-full px-6 py-3.5 text-xs uppercase tracking-[0.2em] disabled:pointer-events-none disabled:opacity-50"
+                className="btn-shop isolate mt-6 w-full px-6 py-3.5 text-xs uppercase tracking-[0.2em] disabled:pointer-events-none disabled:opacity-50"
               >
                 Till kassan
               </button>

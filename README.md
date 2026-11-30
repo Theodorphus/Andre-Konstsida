@@ -69,6 +69,9 @@ src/
       galleri/         # Alla verk
       verk/[slug]/     # Enskilt verk + köpförfrågan
       kontakt/         # Om konstnären + kontakt + formulär
+    butik/             # "Saras färger och papper" – EGEN sajt: eget skal
+                       # (header/footer utan länkar till konstsidan), eget
+                       # ljust tema i butik/shop.css, egen favicon/delningsbild
     api/contact/       # Resend-utskick (kontakt + köpförfrågningar)
     studio/            # Sanity Studio (/studio)
     layout.tsx         # Typsnitt + global metadata

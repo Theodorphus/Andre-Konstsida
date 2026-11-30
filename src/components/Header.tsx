@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import CartButton from "./shop/CartButton";
 
 const links = [
   { href: "/", label: "Hem" },
@@ -46,7 +45,7 @@ export default function Header({ name = "André Roslund" }: { name?: string }) {
         </Link>
 
         <div className="flex items-center gap-5 lg:gap-7">
-          {/* Tätare på md – sex poster plus varukorgen ryms annars inte */}
+          {/* Tätare på md – sex poster ryms annars inte */}
           <nav className="hidden gap-4 text-sm uppercase tracking-wide md:flex lg:gap-8">
             {links.map((l) => (
               <Link
@@ -58,8 +57,6 @@ export default function Header({ name = "André Roslund" }: { name?: string }) {
               </Link>
             ))}
           </nav>
-
-          <CartButton />
 
           <button
             type="button"

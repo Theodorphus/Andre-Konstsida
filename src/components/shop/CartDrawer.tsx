@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useCart } from "./CartProvider";
 import ProductImage from "./ProductImage";
-import { FREE_SHIPPING_FROM } from "@/lib/shop";
+import { FREE_SHIPPING_FROM, OPENING_DATE } from "@/lib/shop";
 import { formatPrice } from "@/lib/artwork";
 
 export default function CartDrawer() {
@@ -196,7 +196,9 @@ export default function CartDrawer() {
                 Till kassan
               </button>
               <p className="mt-3 text-center text-xs text-muted">
-                Betalning med kort och Swish öppnar snart.
+                {OPENING_DATE
+                  ? `Kassan öppnar ${OPENING_DATE} – då betalar du med kort eller Swish.`
+                  : "Betalning med kort och Swish öppnar snart."}
               </p>
             </div>
           </>

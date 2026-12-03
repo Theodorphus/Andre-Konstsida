@@ -3,10 +3,12 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProductCard from "@/components/shop/ProductCard";
 import {
+  CATEGORIES,
   FREE_SHIPPING_FROM,
+  OPENING_DATE,
   SHIPPING_FEE,
   SHOP_NAME,
-  products,
+  productsIn,
 } from "@/lib/shop";
 
 // Titel och beskrivning ärvs från butik/layout.tsx.
@@ -63,6 +65,22 @@ export default function ShopPage() {
           mellanhänder kan vi erbjuda papper och färger i konstnärskvalitet till
           priser upp till 30 % under rekommenderat pris.
         </p>
+
+        {OPENING_DATE && (
+          <div className="mt-8 flex items-start gap-3.5 border border-line bg-[var(--surface)] px-5 py-4">
+            <span
+              aria-hidden
+              className="mt-2 h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent"
+            />
+            <p className="leading-relaxed text-muted">
+              <strong className="font-medium text-foreground">
+                Vi siktar på att öppna butiken den {OPENING_DATE}.
+              </strong>{" "}
+              Fram till dess kan du titta runt och lägga varor i varukorgen –
+              kassan öppnar samma dag.
+            </p>
+          </div>
+        )}
       </Reveal>
 
       <Reveal className="relative z-10 mb-20 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
@@ -74,17 +92,41 @@ export default function ShopPage() {
         ))}
       </Reveal>
 
-      <Reveal className="mb-10">
-        <h2 className="shop-title text-3xl sm:text-4xl">Utvalt sortiment</h2>
-      </Reveal>
-
-      <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((p, i) => (
-          <Reveal key={p.slug} delay={(i % 3) * 100}>
-            <ProductCard product={p} />
-          </Reveal>
+      <nav aria-label="Avdelningar" className="mb-14 flex flex-wrap gap-3">
+        {CATEGORIES.map((c) => (
+          <a
+            key={c.id}
+            href={`#${c.id}`}
+            className="border border-line bg-[var(--surface)] px-5 py-2.5 text-sm transition-colors hover:border-accent hover:text-accent"
+          >
+            {c.title}
+            <span className="ml-2 text-muted">{productsIn(c.id).length}</span>
+          </a>
         ))}
-      </div>
+      </nav>
+
+      {CATEGORIES.map((c, ci) => (
+        <section
+          key={c.id}
+          id={c.id}
+          aria-labelledby={`${c.id}-rubrik`}
+          className={`scroll-mt-28 ${ci > 0 ? "mt-24" : ""}`}
+        >
+          <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+            <h2 id={`${c.id}-rubrik`} className="shop-title text-3xl sm:text-4xl">
+              {c.title}
+            </h2>
+            <p className="max-w-md text-muted">{c.intro}</p>
+          </Reveal>
+          <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+            {productsIn(c.id).map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 3) * 100}>
+                <ProductCard product={p} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      ))}
 
       <div className="shop-divider mt-24" />
       <div className="grid gap-10 pt-16 sm:grid-cols-3">

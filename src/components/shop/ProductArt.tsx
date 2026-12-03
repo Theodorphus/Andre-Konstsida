@@ -12,14 +12,18 @@ type IdFn = (name: string) => string;
 
 /**
  * Akvarell-illustration som platshållare för produktfoton. Ritas helt i SVG
- * (papper, laveringar, block/färgask) så att butiken ser färdig ut innan
+ * (papper, laveringar, block/färgask/tuber) så att butiken ser färdig ut innan
  * riktiga bilder finns.
  */
 export default function ProductArt({ uid, art, label, className }: Props) {
   const id: IdFn = (name) => `${uid}-${name}`;
   const url: IdFn = (name) => `url(#${id(name)})`;
   const accents =
-    art.kind === "block" ? art.wash : [art.pans[8], art.pans[5], art.pans[1]];
+    art.kind === "block"
+      ? art.wash
+      : art.kind === "tubes"
+        ? [art.tubes[4], art.tubes[3], art.tubes[0]]
+        : [art.pans[8], art.pans[5], art.pans[1]];
 
   return (
     <svg
@@ -91,6 +95,8 @@ export default function ProductArt({ uid, art, label, className }: Props) {
 
       {art.kind === "block" ? (
         <PaperBlock id={id} url={url} wash={art.wash} />
+      ) : art.kind === "tubes" ? (
+        <Tubes id={id} url={url} colors={art.tubes} />
       ) : (
         <PaintSet id={id} url={url} tin={art.tin} pans={art.pans} />
       )}
@@ -248,6 +254,81 @@ function PaintSet({
         <rect x="170" y="-6" width="38" height="12" rx="2" fill="#c9ccd2" stroke="#8d929a" strokeWidth="0.8" />
         <path d="M206 -6 C228 -7 244 -3 256 0 C244 3 228 7 206 6 Z" fill="#3a2a1d" />
         <path d="M236 -3 C246 -2 252 -1 256 0 C252 1 246 2 236 3 Z" fill={pans[7]} />
+      </g>
+    </g>
+  );
+}
+
+/** Akvarelltuber som ligger snett bredvid varandra, med färgad etikett och svart kork. */
+function Tubes({ id, url, colors }: { id: IdFn; url: IdFn; colors: string[] }) {
+  const gap = 52;
+  const firstY = 250 - ((colors.length - 1) * gap) / 2;
+
+  return (
+    <g transform="rotate(-18 200 250)">
+      <defs>
+        <linearGradient id={id("tube")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fdfcfa" />
+          <stop offset="0.55" stopColor="#e7e4de" />
+          <stop offset="1" stopColor="#b9b4ab" />
+        </linearGradient>
+        <linearGradient id={id("shine")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.5" />
+          <stop offset="0.4" stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.2" />
+        </linearGradient>
+      </defs>
+
+      <g filter={url("shadow")}>
+        {colors.map((color, i) => {
+          const y = firstY + i * gap;
+          // Varannan tub förskjuten, så att raden inte ser uppställd ut
+          const x = 62 + (i % 2) * 16;
+          return (
+            <g key={i}>
+              {/* Krympt ände */}
+              <rect x={x} y={y - 17} width="20" height="34" rx="2" fill="#dcd8d0" />
+              {[5, 10, 15].map((dx) => (
+                <line
+                  key={dx}
+                  x1={x + dx}
+                  y1={y - 16}
+                  x2={x + dx}
+                  y2={y + 16}
+                  stroke="#b3ada3"
+                  strokeWidth="1"
+                />
+              ))}
+              {/* Tubkropp som smalnar av mot halsen */}
+              <path
+                d={`M${x + 18} ${y - 16} H${x + 196} Q${x + 214} ${y - 15} ${x + 222} ${y - 7} V${y + 7} Q${x + 214} ${y + 15} ${x + 196} ${y + 16} H${x + 18} Z`}
+                fill={url("tube")}
+              />
+              {/* Etikett i tubens kulör */}
+              <rect x={x + 64} y={y - 16} width="112" height="32" fill={color} />
+              <rect x={x + 72} y={y - 6} width="54" height="3" rx="1.5" fill="#fff" opacity="0.75" />
+              <rect x={x + 72} y={y + 2} width="32" height="2.5" rx="1.25" fill="#fff" opacity="0.5" />
+              <path
+                d={`M${x + 18} ${y - 16} H${x + 196} Q${x + 214} ${y - 15} ${x + 222} ${y - 7} V${y + 7} Q${x + 214} ${y + 15} ${x + 196} ${y + 16} H${x + 18} Z`}
+                fill={url("shine")}
+              />
+              {/* Hals och kork */}
+              <rect x={x + 221} y={y - 7} width="8" height="14" fill="#c9c5bd" />
+              <rect x={x + 227} y={y - 13} width="34" height="26" rx="4" fill="#26221d" />
+              {[7, 14, 21, 28].map((dx) => (
+                <line
+                  key={dx}
+                  x1={x + 227 + dx}
+                  y1={y - 12}
+                  x2={x + 227 + dx}
+                  y2={y + 12}
+                  stroke="#4a443c"
+                  strokeWidth="1.2"
+                />
+              ))}
+            </g>
+          );
+        })}
       </g>
     </g>
   );

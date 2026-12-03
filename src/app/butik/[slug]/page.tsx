@@ -8,6 +8,7 @@ import AddToCartButton from "@/components/shop/AddToCartButton";
 import {
   FREE_SHIPPING_FROM,
   LOW_STOCK_LIMIT,
+  OPENING_DATE,
   SHIPPING_FEE,
   getProduct,
   products,
@@ -60,7 +61,15 @@ export default async function ProductPage({ params }: Props) {
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const others = products.filter((p) => p.slug !== product.slug);
+  // Samma avdelning först, sedan resten – högst tre förslag
+  const others = products
+    .filter((p) => p.slug !== product.slug)
+    .sort(
+      (a, b) =>
+        Number(b.category === product.category) -
+        Number(a.category === product.category),
+    )
+    .slice(0, 3);
 
   return (
     <>
@@ -117,6 +126,12 @@ export default async function ProductPage({ params }: Props) {
             </p>
 
             <AddToCartButton slug={product.slug} withQuantity className="mt-8" />
+            {OPENING_DATE && (
+              <p className="mt-3 text-sm text-muted">
+                Vi siktar på att öppna kassan den {OPENING_DATE} – lägg gärna
+                varan i varukorgen redan nu.
+              </p>
+            )}
 
             <ul className="mt-8 space-y-2.5 border-t border-line pt-6 text-sm text-muted">
               <li>

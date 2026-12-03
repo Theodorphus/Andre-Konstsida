@@ -2,7 +2,9 @@
  * Bearbetar butikens produktbilder och kopplar dem till produkterna.
  *
  *   1. Lägg originalbilder i public/images/butik/_original/
- *      (filnamnet ska innehålla "arches", "winsor" eller "schmincke").
+ *      (filnamnet ska innehålla produktens nyckelord, se listan nedan –
+ *      t.ex. "sennelier-foto.jpg". Finns flera nyckelord i ett filnamn
+ *      vinner det längsta, så "arches-grov.jpg" går till grovt Arches.)
  *   2. Kör: npm run prep:butik
  *
  * Varje bild beskärs till 4:5, skalas ner till max 1600×2000 och sparas som
@@ -27,9 +29,23 @@ const MIN_WIDTH_WARNING = 1000;
 
 const products = [
   { keyword: "arches", slug: "arches-akvarellblock-300g" },
+  { keyword: "arches-grov", slug: "arches-akvarellblock-300g-grov" },
+  { keyword: "saunders", slug: "saunders-waterford-akvarellblock-300g" },
+  { keyword: "fabriano", slug: "fabriano-artistico-akvarellblock-300g" },
   { keyword: "winsor", slug: "winsor-newton-professional-akvarellset-12" },
   { keyword: "schmincke", slug: "schmincke-horadam-akvarellset-12" },
+  { keyword: "daniel-smith", slug: "daniel-smith-extra-fine-essentials-6" },
+  { keyword: "sennelier", slug: "sennelier-laquarelle-12-halvkoppar" },
+  { keyword: "rembrandt", slug: "rembrandt-akvarellset-12-halvkoppar" },
 ];
+
+/** Produkten vars längsta nyckelord finns i filnamnet. */
+function ownerOf(fileName) {
+  const name = fileName.toLowerCase();
+  return products
+    .filter((p) => name.includes(p.keyword))
+    .sort((a, b) => b.keyword.length - a.keyword.length)[0];
+}
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|avif|tiff?|heic)$/i;
 
@@ -59,7 +75,7 @@ const manifest = {};
 
 for (const product of products) {
   const existing = outputsFor(await listFiles(outputDir), product.slug);
-  const matches = originals.filter((f) => f.toLowerCase().includes(product.keyword));
+  const matches = originals.filter((f) => ownerOf(f) === product);
 
   if (matches.length > 1) {
     throw new Error(`Flera originalbilder matchar "${product.keyword}": ${matches.join(", ")}`);

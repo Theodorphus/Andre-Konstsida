@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ShopWordmark } from "./ShopBrand";
-import { FREE_SHIPPING_FROM, SHOP_NAME } from "@/lib/shop";
+import { CATEGORIES, FREE_SHIPPING_FROM, SHOP_NAME } from "@/lib/shop";
 
 /** Butikens egen footer – inga länkar ut till konstsidan. */
 export default function ShopFooter() {
@@ -20,11 +20,13 @@ export default function ShopFooter() {
         <div className="text-sm">
           <p className="mb-4 font-display text-lg text-foreground">Butiken</p>
           <ul className="space-y-2.5 text-muted">
-            <li>
-              <Link href="/butik" className="hover:text-accent">
-                Sortiment
-              </Link>
-            </li>
+            {CATEGORIES.map((c) => (
+              <li key={c.id}>
+                <Link href={`/butik#${c.id}`} className="hover:text-accent">
+                  {c.title}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link href="/butik/kopvillkor" className="hover:text-accent">
                 Köpvillkor
